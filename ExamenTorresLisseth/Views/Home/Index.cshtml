@@ -1,0 +1,57 @@
+﻿@{
+    ViewData["Title"] = "Inicio";
+}
+
+<div class="text-center">
+    <div class="jumbotron bg-light p-5 rounded-3">
+        <h1 class="display-4">
+            <i class="fas fa-globe-americas text-primary"></i>
+            Bienvenido a WorldApp
+        </h1>
+        <p class="lead">
+            Sistema de gestión de países y ciudades del mundo
+        </p>
+        <hr class="my-4">
+        <p>
+            Administra información geográfica de todos los países, sus ciudades y datos demográficos.
+        </p>
+
+        @if (User.Identity.IsAuthenticated)
+        {
+            <div class="row mt-5">
+                <div class="col-md-6">
+                    <div class="card card-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-flag fa-3x text-primary"></i>
+                            <h3 class="card-title">Países</h3>
+                            <p>Gestiona los países del mundo</p>
+                            <a href="/Countries" class="btn btn-primary">
+                                <i class="fas fa-eye"></i> Ver países
+                            </a>
+                        </div>
+                    </div>
+                </div>
+                <div class="col-md-6">
+                    <div class="card card-shadow">
+                        <div class="card-body text-center">
+                            <i class="fas fa-city fa-3x text-success"></i>
+                            <h3 class="card-title">Ciudades</h3>
+                            <p>Gestiona las ciudades del mundo</p>
+                            <a href="/Cities" class="btn btn-success">
+                                <i class="fas fa-eye"></i> Ver ciudades
+                            </a>
+                        </div>
+                    </div>
+                </div>
+            </div>
+        }
+        else
+        {
+            <div class="alert alert-info mt-4">
+                <i class="fas fa-info-circle"></i> Por favor
+                <a href="/Account/Login">inicie sesión</a> o
+                <a href="/Account/Register">regístrese</a> para acceder al sistema.
+            </div>
+        }
+    </div>
+</div>

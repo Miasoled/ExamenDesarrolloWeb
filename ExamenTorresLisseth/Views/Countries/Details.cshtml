@@ -1,0 +1,63 @@
+﻿@model ExamenTorresLisseth.Models.Country
+
+@{
+    ViewData["Title"] = "Detalles del país";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">Detalles del país</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4 fw-bold">Código</dt>
+                        <dd class="col-sm-8">@Model.Code</dd>
+
+                        <dt class="col-sm-4 fw-bold">Nombre</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+
+                        <dt class="col-sm-4 fw-bold">Nombre local</dt>
+                        <dd class="col-sm-8">@Model.LocalName</dd>
+
+                        <dt class="col-sm-4 fw-bold">Continente</dt>
+                        <dd class="col-sm-8">@Model.Continent</dd>
+
+                        <dt class="col-sm-4 fw-bold">Región</dt>
+                        <dd class="col-sm-8">@Model.Region</dd>
+
+                        <dt class="col-sm-4 fw-bold">Superficie</dt>
+                        <dd class="col-sm-8">@Model.SurfaceArea.ToString("N2") <span class="text-muted">km²</span></dd>
+
+                        <dt class="col-sm-4 fw-bold">Población</dt>
+                        <dd class="col-sm-8">@Model.Population.ToString("N0") <span class="text-muted">habitantes</span></dd>
+
+                        <dt class="col-sm-4 fw-bold">Año de independencia</dt>
+                        <dd class="col-sm-8">@(Model.IndepYear?.ToString() ?? "No aplica")</dd>
+
+                        <dt class="col-sm-4 fw-bold">Esperanza de vida</dt>
+                        <dd class="col-sm-8">@(Model.LifeExpectancy?.ToString() ?? "No disponible") <span class="text-muted">años</span></dd>
+
+                        <dt class="col-sm-4 fw-bold">Producto Interno Bruto (PIB)</dt>
+                        <dd class="col-sm-8">@(Model.GNP?.ToString("N2") ?? "No disponible") <span class="text-muted">millones USD</span></dd>
+
+                        <dt class="col-sm-4 fw-bold">Forma de gobierno</dt>
+                        <dd class="col-sm-8">@Model.GovernmentForm</dd>
+
+                        <dt class="col-sm-4 fw-bold">Jefe de estado</dt>
+                        <dd class="col-sm-8">@(Model.HeadOfState ?? "No especificado")</dd>
+
+                        <dt class="col-sm-4 fw-bold">Código 2 letras</dt>
+                        <dd class="col-sm-8">@Model.Code2</dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-id="@Model.Code" class="btn btn-warning">Editar</a>
+                    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

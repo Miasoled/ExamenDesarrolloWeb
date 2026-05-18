@@ -1,0 +1,32 @@
+@model ExamenTorresLisseth.Models.CountryLanguage
+
+@{
+    ViewData["Title"] = "Detalles del idioma";
+}
+
+<h1>📋 Detalles del idioma</h1>
+
+<div class="card">
+    <div class="card-body">
+        <dl class="row">
+            <dt class="col-sm-3">País</dt>
+            <dd class="col-sm-9">@(Model.Country?.Name ?? Model.CountryCode)</dd>
+
+            <dt class="col-sm-3">Código de país</dt>
+            <dd class="col-sm-9">@Model.CountryCode</dd>
+
+            <dt class="col-sm-3">Idioma</dt>
+            <dd class="col-sm-9">@Model.Language</dd>
+
+            <dt class="col-sm-3">Oficial</dt>
+            <dd class="col-sm-9">@(Model.IsOfficial == "T" ? "✅ Sí, es oficial" : "❌ No, no es oficial")</dd>
+
+            <dt class="col-sm-3">Porcentaje de hablantes</dt>
+            <dd class="col-sm-9">@Model.Percentage.ToString("F1") %</dd>
+        </dl>
+    </div>
+    <div class="card-footer">
+        <a asp-action="Edit" asp-route-countryCode="@Model.CountryCode" asp-route-language="@Model.Language" class="btn btn-warning">✏️ Editar</a>
+        <a asp-action="Index" class="btn btn-secondary">↩️ Volver a la lista</a>
+    </div>
+</div>

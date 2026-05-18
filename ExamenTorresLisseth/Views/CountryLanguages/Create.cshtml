@@ -1,0 +1,74 @@
+@model ExamenTorresLisseth.Models.CountryLanguage
+
+@{
+    ViewData["Title"] = "Agregar idioma";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-primary text-white">
+                    <h3 class="card-title mb-0">Agregar nuevo idioma</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Create">
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="CountryCode" class="form-label fw-bold">País</label>
+                            <select asp-for="CountryCode" class="form-select" asp-items="@(new SelectList(ViewBag.Countries, "Code", "Name"))">
+                                <option value="">-- Seleccione un país --</option>
+                            </select>
+                            <span asp-validation-for="CountryCode" class="text-danger"></span>
+                            <small class="text-muted">El país debe estar registrado previamente.</small>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Language" class="form-label fw-bold">Idioma</label>
+                            <input asp-for="Language" class="form-control" placeholder="Ej: Spanish, French, Quechua" required />
+                            <span asp-validation-for="Language" class="text-danger"></span>
+                        </div>
+
+                        <div class="row">
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="IsOfficial" class="form-label fw-bold">Estatus oficial</label>
+                                    <select asp-for="IsOfficial" class="form-select">
+                                        <option value="F">No oficial</option>
+                                        <option value="T">Oficial</option>
+                                    </select>
+                                    <span asp-validation-for="IsOfficial" class="text-danger"></span>
+                                </div>
+                            </div>
+                            <div class="col-md-6">
+                                <div class="mb-3">
+                                    <label asp-for="Percentage" class="form-label fw-bold">Porcentaje de hablantes</label>
+                                    <div class="input-group">
+                                        <input asp-for="Percentage" class="form-control" type="number" step="0.1" min="0" max="100" required />
+                                        <span class="input-group-text">%</span>
+                                    </div>
+                                    <span asp-validation-for="Percentage" class="text-danger"></span>
+                                    <small class="text-muted">Valor entre 0 y 100</small>
+                                </div>
+                            </div>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-success">Guardar</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

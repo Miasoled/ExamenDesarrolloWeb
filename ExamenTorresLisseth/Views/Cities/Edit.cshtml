@@ -1,0 +1,66 @@
+@model ExamenTorresLisseth.Models.City
+
+@{
+    ViewData["Title"] = "Editar ciudad";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="card-title mb-0">Editar ciudad</h3>
+                </div>
+                <div class="card-body">
+                    <form asp-action="Edit">
+                        <input type="hidden" asp-for="ID" />
+
+                        <div asp-validation-summary="ModelOnly" class="alert alert-danger"></div>
+
+                        <div class="mb-3">
+                            <label asp-for="Name" class="form-label fw-bold">Nombre de la ciudad</label>
+                            <input asp-for="Name" class="form-control" required />
+                            <span asp-validation-for="Name" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="CountryCode" class="form-label fw-bold">País</label>
+                            <select asp-for="CountryCode" class="form-select" asp-items="@(new SelectList(ViewBag.Countries, "Code", "Name"))">
+                                <option value="">-- Seleccione un país --</option>
+                            </select>
+                            <span asp-validation-for="CountryCode" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="District" class="form-label fw-bold">Distrito / Provincia</label>
+                            <input asp-for="District" class="form-control" required />
+                            <span asp-validation-for="District" class="text-danger"></span>
+                        </div>
+
+                        <div class="mb-3">
+                            <label asp-for="Population" class="form-label fw-bold">Población</label>
+                            <div class="input-group">
+                                <input asp-for="Population" class="form-control" type="number" step="1" min="0" required />
+                                <span class="input-group-text">habitantes</span>
+                            </div>
+                            <span asp-validation-for="Population" class="text-danger"></span>
+                        </div>
+
+                        <hr />
+
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-warning">Guardar cambios</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
+
+@section Scripts {
+    @{
+        await Html.RenderPartialAsync("_ValidationScriptsPartial");
+    }
+}

@@ -1,0 +1,142 @@
+@model IEnumerable<ExamenTorresLisseth.Models.City>
+
+@{
+    ViewData["Title"] = "Ciudades del Mundo";
+}
+
+<style>
+    .grid-container {
+        background: #ffffff;
+        border: 1px solid #e9ecef;
+        border-radius: 12px;
+    }
+
+    .table-clean {
+        margin-bottom: 0;
+    }
+
+        .table-clean thead th {
+            background-color: #f8f9fa;
+            color: #495057;
+            font-size: 0.75rem;
+            font-weight: 700;
+            letter-spacing: 0.8px;
+            padding: 14px 16px;
+            border-bottom: 2px solid #edf2f7;
+        }
+
+        .table-clean tbody tr {
+            border-bottom: 1px solid #edf2f7;
+            transition: background-color 0.15s ease;
+        }
+
+            .table-clean tbody tr:last-child {
+                border-bottom: none;
+            }
+
+            .table-clean tbody tr:hover {
+                background-color: #fcfdfe !important;
+            }
+
+        .table-clean tbody td {
+            padding: 14px 16px;
+            color: #333333;
+        }
+    .action-link {
+        font-size: 0.85rem;
+        font-weight: 500;
+        text-decoration: none;
+        padding: 4px 8px;
+        border-radius: 6px;
+        transition: all 0.2s;
+    }
+
+    .link-view {
+        color: #0d6efd;
+    }
+
+        .link-view:hover {
+            background-color: #e7f1ff;
+        }
+
+    .link-modify {
+        color: #f59e0b;
+    }
+
+        .link-modify:hover {
+            background-color: #fef3c7;
+        }
+
+    .link-remove {
+        color: #dc3545;
+    }
+
+        .link-remove:hover {
+            background-color: #f8d7da;
+        }
+</style>
+
+<div class="container py-5">
+    <div class="d-flex justify-content-between align-items-center mb-4">
+        <div>
+            <h1 class="fw-bold text-dark m-0" style="letter-spacing: -0.5px;">Ciudades del Mundo</h1>
+            <p class="text-muted small mb-0">Listado de asentamientos urbanos y demografía.</p>
+        </div>
+        <a asp-action="Create" class="btn btn-outline-dark btn-sm rounded-3 px-3 py-2 fw-semibold d-flex align-items-center gap-1 shadow-sm">
+            <span>+</span> Agregar nueva ciudad
+        </a>
+    </div>
+
+    <div class="grid-container shadow-sm overflow-hidden">
+        <div class="table-responsive">
+            <table class="table table-clean align-middle">
+                <thead>
+                    <tr>
+                        <th style="width: 8%;">ID</th>
+                        <th style="width: 25%;">NOMBRE</th>
+                        <th style="width: 22%;">PAÍS</th>
+                        <th style="width: 20%;">DISTRITO</th>
+                        <th class="text-end" style="width: 13%;">POBLACIÓN</th>
+                        <th class="text-center" style="width: 12%;">ACCIONES</th>
+                    </tr>
+                </thead>
+                <tbody>
+                    @foreach (var item in Model)
+                    {
+                        <tr>
+                            <td class="text-muted font-monospace small">#@item.ID</td>
+
+                            <td class="fw-semibold text-dark">@item.Name</td>
+
+                            <td>
+                                <div class="d-flex align-items-center gap-2">
+                                    <span class="text-secondary">@(item.Country?.Name ?? item.CountryCode)</span>
+                                </div>
+                            </td>
+
+                            <td class="text-muted">@item.District</td>
+
+                            <td class="text-end fw-medium text-dark font-monospace">
+                                @item.Population.ToString("N0")
+                            </td>
+
+                            <td class="text-center">
+                                <div class="d-flex justify-content-center gap-1">
+                                    <a asp-action="Details" asp-route-id="@item.ID" class="action-link link-view" title="Detalles">
+                                        Ver
+                                    </a>
+                                    <a asp-action="Edit" asp-route-id="@item.ID" class="action-link link-modify" title="Editar">
+                                        Editar
+                                    </a>
+                                    <a asp-action="Delete" asp-route-id="@item.ID" class="action-link link-remove" title="Desactivar">
+                                        Eliminar
+                                    </a>
+                                </div>
+                            </td>
+                        </tr>
+                    }
+                </tbody>
+            </table>
+        </div>
+    </div>
+</div>

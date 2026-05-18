@@ -1,0 +1,42 @@
+@model ExamenTorresLisseth.Models.City
+
+@{
+    ViewData["Title"] = "Detalles de la ciudad";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-8">
+            <div class="card shadow">
+                <div class="card-header bg-info text-white">
+                    <h3 class="card-title mb-0">Detalles de la ciudad</h3>
+                </div>
+                <div class="card-body">
+                    <dl class="row">
+                        <dt class="col-sm-4 fw-bold">ID</dt>
+                        <dd class="col-sm-8">@Model.ID</dd>
+
+                        <dt class="col-sm-4 fw-bold">Nombre</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+
+                        <dt class="col-sm-4 fw-bold">País</dt>
+                        <dd class="col-sm-8">@(Model.Country?.Name ?? Model.CountryCode)</dd>
+
+                        <dt class="col-sm-4 fw-bold">Código de país</dt>
+                        <dd class="col-sm-8">@Model.CountryCode</dd>
+
+                        <dt class="col-sm-4 fw-bold">Distrito / Provincia</dt>
+                        <dd class="col-sm-8">@Model.District</dd>
+
+                        <dt class="col-sm-4 fw-bold">Población</dt>
+                        <dd class="col-sm-8">@Model.Population.ToString("N0") <span class="text-muted">habitantes</span></dd>
+                    </dl>
+                </div>
+                <div class="card-footer d-flex justify-content-between">
+                    <a asp-action="Edit" asp-route-id="@Model.ID" class="btn btn-warning">Editar</a>
+                    <a asp-action="Index" class="btn btn-secondary">Volver a la lista</a>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>

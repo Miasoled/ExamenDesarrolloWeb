@@ -1,0 +1,45 @@
+@model ExamenTorresLisseth.Models.City
+
+@{
+    ViewData["Title"] = "Desactivar ciudad";
+}
+
+<div class="container mt-4">
+    <div class="row justify-content-center">
+        <div class="col-md-6">
+            <div class="card shadow">
+                <div class="card-header bg-warning text-dark">
+                    <h3 class="card-title mb-0">Desactivar ciudad</h3>
+                </div>
+                <div class="card-body">
+                    <div class="alert alert-warning">
+                        <strong>¿Está seguro de que desea desactivar esta ciudad?</strong>
+                        <p class="mb-0 mt-2">La ciudad no se eliminará de la base de datos, solo quedará oculta. Puede restaurarla más tarde si es necesario.</p>
+                    </div>
+
+                    <dl class="row">
+                        <dt class="col-sm-4 fw-bold">ID</dt>
+                        <dd class="col-sm-8">@Model.ID</dd>
+
+                        <dt class="col-sm-4 fw-bold">Nombre</dt>
+                        <dd class="col-sm-8">@Model.Name</dd>
+
+                        <dt class="col-sm-4 fw-bold">País</dt>
+                        <dd class="col-sm-8">@(Model.Country?.Name ?? Model.CountryCode)</dd>
+
+                        <dt class="col-sm-4 fw-bold">Población</dt>
+                        <dd class="col-sm-8">@Model.Population.ToString("N0") habitantes</dd>
+                    </dl>
+
+                    <form asp-action="Delete" method="post">
+                        <input type="hidden" asp-for="ID" />
+                        <div class="d-flex justify-content-between">
+                            <button type="submit" class="btn btn-warning">Sí, desactivar</button>
+                            <a asp-action="Index" class="btn btn-secondary">Cancelar</a>
+                        </div>
+                    </form>
+                </div>
+            </div>
+        </div>
+    </div>
+</div>
